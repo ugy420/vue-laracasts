@@ -1,6 +1,8 @@
 <template>
   <div>
-    <h5>{{ name }}</h5>
+    <h5>{{ state.name }}</h5>
+
+    <button @click="state.name = 'A New Quiz Name'">Change Quiz Name</button>
     <ul>
       <li><a href="#">Get a job</a></li>
       <li><a href="#">Contact us</a></li>
@@ -9,9 +11,5 @@
 </template>
 
 <script setup>
-import { inject } from 'vue';
-
-defineProps({ quiz: Object });
-
-let name = inject('name');
+import { state } from '@/stores/quizStore';
 </script>
